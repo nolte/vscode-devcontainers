@@ -6,7 +6,7 @@ Prebuilt [Dev Container](https://containers.dev) images and templates for a repr
 
 | Image                                       | Base                                   | Content                                                                                                                         |
 |---------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`         | docker CLI (host socket), gh, kubectl, helm, kind, kubectx/kubens, argocd, terraform, tflint, terraform-docs, ansible, shellcheck, act, pre-commit |
+| `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`         | docker CLI (host socket); via [asdf](https://asdf-vm.com) from [`.tool-versions`](images/devops/.devcontainer/.tool-versions): gh, kubectl, helm, kustomize, k9s, kind, kubectx/kubens, argocd, terraform, tflint, terraform-docs, shellcheck, yq, act; ansible and pre-commit via pipx |
 | `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.14-trixie` | Python 3.14, gh, pre-commit, tox                                                                                                |
 
 Each image is defined by a single `devcontainer.json` under [`images/`](images/). The [`images` workflow](.github/workflows/images.yml) builds it with [`devcontainers/ci`](https://github.com/devcontainers/ci), runs a smoke test, and pushes `:latest` on `master`, on a weekly schedule, and on manual dispatch. Pull requests build and test without pushing.
@@ -43,4 +43,6 @@ Open this repository in its own dev container, or install the Dev Container CLI 
 devcontainer build --workspace-folder images/devops --image-name local/devops
 ```
 
-Renovate keeps base images, features, and actions up to date.
+The devops tooling is managed with asdf, as in [nolte/workstation](https://github.com/nolte/workstation): edit `.tool-versions` to add or bump a tool. Inside the container, `asdf install` works the same way for project-specific `.tool-versions`.
+
+Renovate keeps base images, features, `.tool-versions`, and actions up to date.

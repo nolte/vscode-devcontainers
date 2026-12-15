@@ -3,7 +3,7 @@
   extends: ["github>nolte/gh-plumbing//renovate-configs/common#v2.4.0"],
   customManagers: [
     {
-      // ARG pins annotated with "# renovate: datasource=... depName=..."
+      // Dockerfile ARG pins annotated with "# renovate: datasource=... depName=..."
       customType: "regex",
       managerFilePatterns: ["/(^|/)Dockerfile$/"],
       matchStrings: [
