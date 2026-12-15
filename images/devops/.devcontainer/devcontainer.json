@@ -1,6 +1,8 @@
 {
   "name": "devops",
-  "image": "mcr.microsoft.com/devcontainers/base:trixie",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
       "version": "os-provided"
@@ -8,20 +10,6 @@
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
       "moby": false
     },
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
-      "minikube": "none"
-    },
-    "ghcr.io/devcontainers/features/terraform:1": {
-      "tflint": "latest",
-      "terragrunt": "none"
-    },
-    "ghcr.io/devcontainers-extra/features/kind:1": {},
-    "ghcr.io/devcontainers-extra/features/kubectx-kubens:1": {},
-    "ghcr.io/devcontainers-extra/features/argo-cd:1": {},
-    "ghcr.io/devcontainers-extra/features/terraform-docs:1": {},
-    "ghcr.io/devcontainers-extra/features/shellcheck:1": {},
-    "ghcr.io/devcontainers-extra/features/act:1": {},
     "ghcr.io/devcontainers-extra/features/ansible:2": {},
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
   },

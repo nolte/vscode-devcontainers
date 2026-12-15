@@ -1,4 +1,35 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>nolte/gh-plumbing//renovate-configs/common#v2.4.0"],
+  devcontainer: {
+    // images/ and templates/ keep their configs in nested .devcontainer folders
+    managerFilePatterns: ["/(^|/)\\.devcontainer/devcontainer\\.json$/"],
+  },
+  customManagers: [
+    {
+      // Dockerfile ARG pins annotated with "# renovate: datasource=... depName=..."
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)Dockerfile$/"],
+      matchStrings: [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s+ARG\\s+\\S+?_VERSION=(?<currentValue>\\S+)",
+      ],
+    },
+    {
+      // asdf tools that Renovate's asdf manager does not support
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
+      matchStrings: ["(^|\\n)k9s (?<currentValue>\\S+)"],
+      depNameTemplate: "derailed/k9s",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
+      matchStrings: ["(^|\\n)kubectx (?<currentValue>\\S+)"],
+      depNameTemplate: "ahmetb/kubectx",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+  ],
 }
