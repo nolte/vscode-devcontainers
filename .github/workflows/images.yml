@@ -58,4 +58,8 @@ jobs:
           runCmd: ${{ matrix.smoke }}
           push: filter
           refFilterForPush: refs/heads/master
-          eventFilterForPush: push,schedule,workflow_dispatch
+          # one event per line (multiline input)
+          eventFilterForPush: |
+            push
+            schedule
+            workflow_dispatch
