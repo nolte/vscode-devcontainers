@@ -1,0 +1,9 @@
+{
+  "id": "devops",
+  "version": "1.0.0",
+  "name": "nolte devops",
+  "description": "Kubernetes, Helm, Terraform and Ansible tooling on Debian trixie (prebuilt image).",
+  "documentationURL": "https://github.com/nolte/vscode-devcontainers/tree/master/templates/src/devops",
+  "publisher": "nolte",
+  "platforms": ["Any"]
+}

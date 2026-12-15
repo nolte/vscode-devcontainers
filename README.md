@@ -1,59 +1,46 @@
-# Visual Studo Code DevContainers
+# VS Code Dev Containers
 
-The Containers are tested with Docker ``19.03.8`` and based on [qdm12/basedevcontainer](https://github.com/qdm12/basedevcontainer).
+Prebuilt [Dev Container](https://containers.dev) images and templates for a reproducible development environment, built on the official `mcr.microsoft.com/devcontainers` images (Debian trixie) and [Dev Container Features](https://containers.dev/features).
 
-## Usage
+## Images
 
-For new [Dev Containers](https://code.visualstudio.com/docs/remote/containers) projects you can use the Python [cookiecutter/cookiecutter](https://github.com/cookiecutter/cookiecutter) Templates.
+| Image                                       | Base                                   | Content                                                                                                                         |
+|---------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`         | docker CLI (host socket), gh, kubectl, helm, kind, kubectx/kubens, argocd, terraform, tflint, terraform-docs, ansible, shellcheck, act, pre-commit |
+| `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.14-trixie` | Python 3.14, gh, pre-commit, tox                                                                                                |
 
-```bash
-pip install jinja2-ansible-filters
+Each image is defined by a single `devcontainer.json` under [`images/`](images/). The [`images` workflow](.github/workflows/images.yml) builds it with [`devcontainers/ci`](https://github.com/devcontainers/ci), runs a smoke test, and pushes `:latest` on `master`, on a weekly schedule, and on manual dispatch. Pull requests build and test without pushing.
 
-# TODO change local path to gh project
-cookiecutter /go/src/github.com/nolte/vscode-devcontainers/cookiecutter-project project_slug="myNextTest" project_type="devops" extra_dockerfile="n"
+The VS Code extensions and settings are stored in the image metadata, so a project only needs to reference the image.
 
-cookiecutter gh:nolte/vscode-devcontainers --directory="cookiecutter-project" project_slug="helm-gitea" project_type="devops" extra_dockerfile="n"
-```
+## Use in a project
 
-```bash
-.
-└── .devcontainer
-    ├── devcontainer.json
-    └── docker-compose.yml
-
-1 directory, 2 files
-```
-
-### Preconfigured Envs
-
-For build the images localy use the ``Makefile`` with ``make build`` and trink a pod of tea.
-
-| *image* (*project_type*)                                                        | *base on*                          | *description* |
-|---------------------------------------------------------------------------------|------------------------------------|---------------|
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/commons``` _(default)_      |                                    |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/devops``` _(devops)_        | ```vscode-devcontainers/commons``` |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/python``` _(python)_        | ```vscode-devcontainers/commons``` |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/golang``` _(golang)_        | ```vscode-devcontainers/commons``` |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/k8s-operator``` _(default)_ | ```vscode-devcontainers/golang```  |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/npm``` _(npm)_              | ```vscode-devcontainers/commons``` |               |
-| ```docker.pkg.github.com/nolte/vscode-devcontainers/iot``` _(iot)_              | ```vscode-devcontainers/commons``` |               |
-
-
-... sorry but at the moment the Pulic Github Docker Repoisitory is not realy public like [hub.docker.com]. see ([github.community](https://github.community/t5/GitHub-Actions/docker-pull-from-public-GitHub-Package-Registry-fail-with-quot/td-p/32782))
+Apply a template with the [Dev Container CLI](https://github.com/devcontainers/cli):
 
 ```bash
-pass internet/github.com/nolte/package_management_token | docker login docker.pkg.github.com --username nolte --password-stdin
+npm install -g @devcontainers/cli
+devcontainer templates apply \
+  --workspace-folder . \
+  --template-id ghcr.io/nolte/vscode-devcontainers/templates/devops
 ```
 
-### Basement Env
+Or add `.devcontainer/devcontainer.json` by hand:
 
-### DevOps Env
+```json
+{
+  "name": "my-project",
+  "image": "ghcr.io/nolte/vscode-devcontainers/devops:latest"
+}
+```
 
-Installed tools like [terraform](),[helm](),[kubectl](),[ansible]() and many more.
+Personal shell configuration (prompt, aliases, `chezmoi`) belongs in a [dotfiles repository](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories), not in the images.
 
-#### Extra Terraform Providers
+## Development
 
-* [terraform-provider-keycloak](https://github.com/mrparkers/terraform-provider-keycloak)
-* [terraform-provider-minio](https://github.com/aminueza/terraform-provider-minio)
-* [terraform-provider-kubectl](https://github.com/gavinbunney/terraform-provider-kubectl)
-* [terraform-harbor-provider](https://github.com/BESTSELLER/terraform-harbor-provider)
+Open this repository in its own dev container, or install the Dev Container CLI locally, then build an image:
+
+```bash
+devcontainer build --workspace-folder images/devops --image-name local/devops
+```
+
+Renovate keeps base images, features, and actions up to date.

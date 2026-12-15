@@ -1,0 +1,31 @@
+name: templates
+
+on:
+  push:
+    branches: [master]
+    paths: ["templates/**", ".github/workflows/templates.yml"]
+  pull_request:
+    paths: ["templates/**", ".github/workflows/templates.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate or publish templates
+        uses: devcontainers/action@v1
+        with:
+          base-path-to-templates: ./templates/src
+          # keep templates apart from the images of the same name
+          templates-namespace: ${{ github.repository }}/templates
+          validate-only: ${{ github.event_name == 'pull_request' }}
+          publish-templates: ${{ github.event_name != 'pull_request' }}
+          disable-repo-tagging: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
