@@ -1,0 +1,4 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  "image": "ghcr.io/nolte/vscode-devcontainers/devops:latest"
+}

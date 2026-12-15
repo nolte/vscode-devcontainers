@@ -1,0 +1,9 @@
+{
+  "id": "python",
+  "version": "1.0.0",
+  "name": "nolte python",
+  "description": "Python 3.14 with pre-commit and tox on Debian trixie (prebuilt image).",
+  "documentationURL": "https://github.com/nolte/vscode-devcontainers/tree/master/templates/src/python",
+  "publisher": "nolte",
+  "platforms": ["Any"]
+}

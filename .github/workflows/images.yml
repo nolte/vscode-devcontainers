@@ -1,0 +1,60 @@
+name: images
+
+on:
+  push:
+    branches: [master]
+    paths: ["images/**", ".github/workflows/images.yml"]
+  pull_request:
+    paths: ["images/**", ".github/workflows/images.yml"]
+  schedule:
+    # weekly rebuild to pick up base image and feature updates
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: devops
+            smoke: >-
+              docker --version && gh --version && kubectl version --client && helm version
+              && terraform version && tflint --version && kind version && kubectx --help >/dev/null
+              && argocd version --client && terraform-docs --version && shellcheck --version
+              && act --version && ansible --version && pre-commit --version
+          - image: python
+            smoke: python --version && gh --version && pre-commit --version && tox --version
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build, smoke test and push
+        uses: devcontainers/ci@v0.3
+        with:
+          subFolder: images/${{ matrix.image }}
+          imageName: ghcr.io/${{ github.repository }}/${{ matrix.image }}
+          imageTag: latest
+          cacheFrom: ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest
+          runCmd: ${{ matrix.smoke }}
+          push: filter
+          refFilterForPush: refs/heads/master
+          eventFilterForPush: push,schedule,workflow_dispatch
