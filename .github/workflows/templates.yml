@@ -18,14 +18,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Validate or publish templates
+      - name: Validate templates
+        if: github.event_name == 'pull_request'
+        run: |
+          for dir in templates/src/*/; do
+            id=$(basename "$dir")
+            jq -e --arg id "$id" '.id == $id' "$dir/devcontainer-template.json" >/dev/null \
+              || { echo "::error file=$dir/devcontainer-template.json::id does not match directory $id"; exit 1; }
+            npx -y @devcontainers/cli read-configuration --workspace-folder "$dir" >/dev/null
+            echo "$id ok"
+          done
+
+      - name: Publish templates
+        if: github.event_name != 'pull_request'
         uses: devcontainers/action@v1
         with:
           base-path-to-templates: ./templates/src
           # keep templates apart from the images of the same name
           templates-namespace: ${{ github.repository }}/templates
-          validate-only: ${{ github.event_name == 'pull_request' }}
-          publish-templates: ${{ github.event_name != 'pull_request' }}
+          publish-templates: true
           disable-repo-tagging: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
