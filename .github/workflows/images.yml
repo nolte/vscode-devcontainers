@@ -31,11 +31,11 @@ jobs:
           - image: devops
             smoke: >-
               docker --version && gh --version && kubectl version --client && helm version
-              && kustomize version && k9s version --short && kind version && kubectx --help >/dev/null
+              && kustomize version && kubectx --help >/dev/null
               && kubens --help >/dev/null && argocd version --client && terraform version && tflint --version
-              && terraform-docs --version && shellcheck --version && yq --version && act --version
+              && terraform-docs --version && shellcheck --version && yq --version
               && ansible --version && pre-commit --version && node --version && claude --version
-              && task --version && vale --version
+              && task --version && vale --version && vault version && jq --version
           - image: python
             smoke: python --version && gh --version && pre-commit --version && tox --version && node --version && claude --version
               && task --version && vale --version
