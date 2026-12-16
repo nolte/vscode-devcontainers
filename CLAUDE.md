@@ -21,7 +21,7 @@ Prebuilt Dev Container images and Dev Container templates, published to GHCR:
 
 - Branching: feature branches (`feat/`, `fix/`, `chore/`, `docs/`) target `develop`; `main` is written only by the release automation.
 - Repository settings live in `.github/settings.yml` (Probot Settings); never change them in the GitHub UI.
-- Don't use devcontainers-extra features that resolve releases via the GitHub API (nanolayer `gh-release`): they hit the unauthenticated rate limit on CI runners. Add the tool to `.tool-versions` instead.
+- Don't use devcontainers-extra features that resolve releases via the GitHub API (nanolayer `gh-release`): they hit the unauthenticated rate limit on CI runners. Add the tool to `.tool-versions` instead; if its asdf plugin is unusable (skaffold), install the release binary in the Dockerfile with a `# renovate:` ARG and checksum verification.
 - Under Debian trixie, `docker-outside-of-docker` needs `"moby": false`.
 - `devcontainers/ci` reads `eventFilterForPush` as a multiline input: one event per line.
 - Keep the OCI `LABEL` block last in each Dockerfile: `created` changes on every build and would otherwise invalidate the layer cache. `images.yml` passes `version`, `revision` and `created` via `build.args` and fails a PR whose image lacks a core label.

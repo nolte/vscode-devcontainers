@@ -21,6 +21,17 @@ RUN apt-get update \
 RUN curl -fsSL "https://github.com/asdf-vm/asdf/releases/download/${ASDF_VERSION}/asdf-${ASDF_VERSION}-linux-amd64.tar.gz" \
     | tar -xz -C /usr/local/bin asdf
 
+# skaffold: its asdf plugin in the asdf index is gone (404), so install the
+# release binary and verify it against the published checksum.
+# renovate: datasource=github-releases depName=GoogleContainerTools/skaffold
+ARG SKAFFOLD_VERSION=v2.26.0
+RUN base="https://storage.googleapis.com/skaffold/releases/${SKAFFOLD_VERSION}" \
+  && curl -fsSLo /tmp/skaffold-linux-amd64 "${base}/skaffold-linux-amd64" \
+  && curl -fsSLo /tmp/skaffold-linux-amd64.sha256 "${base}/skaffold-linux-amd64.sha256" \
+  && (cd /tmp && sha256sum -c skaffold-linux-amd64.sha256) \
+  && install -m 0755 /tmp/skaffold-linux-amd64 /usr/local/bin/skaffold \
+  && rm /tmp/skaffold-linux-amd64 /tmp/skaffold-linux-amd64.sha256
+
 USER ${USERNAME}
 COPY --chown=${USERNAME}:${USERNAME} devops/.devcontainer/.tool-versions /home/${USERNAME}/.tool-versions
 WORKDIR /home/${USERNAME}
