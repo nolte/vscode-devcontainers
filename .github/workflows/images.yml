@@ -35,10 +35,10 @@ jobs:
               && kubens --help >/dev/null && argocd version --client && terraform version && tflint --version
               && terraform-docs --version && shellcheck --version && yq --version
               && ansible --version && pre-commit --version && node --version && claude --version
-              && task --version && vale --version && vault version && jq --version
+              && task --version && vale --version && vault version && jq --version && ~/.venvs/docs/bin/mkdocs --version && task -g --list
           - image: python
             smoke: python --version && gh --version && pre-commit --version && tox --version && node --version && claude --version
-              && task --version && vale --version
+              && task --version && vale --version && ~/.venvs/docs/bin/mkdocs --version && task -g --list
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

@@ -2,6 +2,7 @@
   "name": "devops",
   "build": {
     "dockerfile": "Dockerfile",
+    "context": "../..",
     "args": {
       "IMAGE_VERSION": "${localEnv:IMAGE_VERSION:local}",
       "IMAGE_REVISION": "${localEnv:IMAGE_REVISION:unknown}",
