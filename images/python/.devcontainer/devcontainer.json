@@ -23,7 +23,8 @@
         "ms-python.python",
         "charliermarsh.ruff",
         "github.vscode-github-actions",
-        "editorconfig.editorconfig"
+        "editorconfig.editorconfig",
+        "eamodio.gitlens"
       ]
     }
   }

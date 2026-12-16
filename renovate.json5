@@ -15,15 +15,7 @@
       ],
     },
     {
-      // asdf tools that Renovate's asdf manager does not support
-      customType: "regex",
-      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
-      matchStrings: ["(^|\\n)k9s (?<currentValue>\\S+)"],
-      depNameTemplate: "derailed/k9s",
-      datasourceTemplate: "github-releases",
-      extractVersionTemplate: "^v(?<version>.+)$",
-    },
-    {
+      // asdf tool that Renovate's asdf manager does not support
       customType: "regex",
       managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
       matchStrings: ["(^|\\n)kubectx (?<currentValue>\\S+)"],
