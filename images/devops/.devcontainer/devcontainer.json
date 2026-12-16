@@ -1,7 +1,12 @@
 {
   "name": "devops",
   "build": {
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    "args": {
+      "IMAGE_VERSION": "${localEnv:IMAGE_VERSION:local}",
+      "IMAGE_REVISION": "${localEnv:IMAGE_REVISION:unknown}",
+      "IMAGE_CREATED": "${localEnv:IMAGE_CREATED:unknown}"
+    }
   },
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
