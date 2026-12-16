@@ -67,7 +67,7 @@ To add or bump a devops tool, edit `images/devops/.devcontainer/.tool-versions`.
 ## Structure
 
 ```text
-images/<name>/.devcontainer/   # one prebuilt image per folder (devcontainer.json, optional Dockerfile)
+images/<name>/.devcontainer/   # one prebuilt image per folder (devcontainer.json, Dockerfile with OCI labels)
 templates/src/<id>/            # Dev Container templates referencing the images
 tests/                         # template validation run by `task test`
 docs/<lang>/                   # MkDocs site (en, de)

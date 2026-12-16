@@ -1,6 +1,13 @@
 {
   "name": "python",
-  "image": "mcr.microsoft.com/devcontainers/python:3.14-trixie",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "IMAGE_VERSION": "${localEnv:IMAGE_VERSION:local}",
+      "IMAGE_REVISION": "${localEnv:IMAGE_REVISION:unknown}",
+      "IMAGE_CREATED": "${localEnv:IMAGE_CREATED:unknown}"
+    }
+  },
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
