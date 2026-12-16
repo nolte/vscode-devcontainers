@@ -34,9 +34,9 @@ jobs:
               && kustomize version && k9s version --short && kind version && kubectx --help >/dev/null
               && kubens --help >/dev/null && argocd version --client && terraform version && tflint --version
               && terraform-docs --version && shellcheck --version && yq --version && act --version
-              && ansible --version && pre-commit --version
+              && ansible --version && pre-commit --version && node --version && claude --version
           - image: python
-            smoke: python --version && gh --version && pre-commit --version && tox --version
+            smoke: python --version && gh --version && pre-commit --version && tox --version && node --version && claude --version
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
