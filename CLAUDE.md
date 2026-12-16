@@ -8,6 +8,7 @@ Prebuilt Dev Container images and Dev Container templates, published to GHCR:
 
 - `images/<name>/.devcontainer/` defines one image: `devcontainer.json` plus a `Dockerfile` that carries the OCI labels. Both Dockerfiles also install CLI tooling with asdf from their `.tool-versions` (devops: the full DevOps set; python: task, vale); everything else comes from Dev Container Features.
 - `templates/src/<id>/` holds a template (`devcontainer-template.json` plus `.devcontainer/devcontainer.json`) that only references the matching image. The `id` must equal the folder name.
+- `images/shared/` holds files both images copy (the build context is `images/`): `requirements-mkdocs.txt` and its hashed lock for the `~/.venvs/docs` MkDocs environment the portfolio taskfiles activate, and the global `Taskfile.yml` (`task -g`) that includes modules from nolte/taskfiles, which the Dockerfiles `ADD` from git so each build picks up the latest commit.
 - `docs/<lang>/` is the MkDocs site (`en` canonical, `de`); pages include their content from `README.md` via `include-markdown` markers, so edit the README section, not the page.
 
 ## Commands
@@ -25,4 +26,4 @@ Prebuilt Dev Container images and Dev Container templates, published to GHCR:
 - `devcontainers/ci` reads `eventFilterForPush` as a multiline input: one event per line.
 - Keep the OCI `LABEL` block last in each Dockerfile: `created` changes on every build and would otherwise invalidate the layer cache. `images.yml` passes `version`, `revision` and `created` via `build.args` and fails a PR whose image lacks a core label.
 - After changing an image, run `task build:<image>` and the smoke command from `.github/workflows/images.yml` against it.
-- Regenerate the docs lock after editing `requirements-dev.txt`: `uv pip compile requirements-dev.txt --output-file=requirements-dev.lock.txt --generate-hashes --universal --python-version 3.12`.
+- Regenerate the docs lock after editing `requirements-dev.txt`: `uv pip compile requirements-dev.txt --output-file=requirements-dev.lock.txt --generate-hashes --universal --python-version 3.12`. Same for `images/shared/requirements-mkdocs.txt`, run from that folder with `--python-version 3.13` (lowest Python of the two images).

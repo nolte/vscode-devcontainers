@@ -17,11 +17,24 @@ RUN curl -fsSL "https://github.com/asdf-vm/asdf/releases/download/${ASDF_VERSION
     | tar -xz -C /usr/local/bin asdf
 
 USER ${USERNAME}
-COPY --chown=${USERNAME}:${USERNAME} .tool-versions /home/${USERNAME}/.tool-versions
+COPY --chown=${USERNAME}:${USERNAME} python/.devcontainer/.tool-versions /home/${USERNAME}/.tool-versions
 WORKDIR /home/${USERNAME}
 RUN cut -d' ' -f1 .tool-versions | xargs -n1 asdf plugin add \
   && asdf install \
   && rm -rf "${ASDF_DATA_DIR}/downloads"
+
+# MkDocs environment at ~/.venvs/docs for the portfolio docs tasks
+# (nolte/taskfiles); pins in images/shared/requirements-mkdocs.txt.
+COPY --chown=${USERNAME}:${USERNAME} shared/requirements-mkdocs.lock.txt /tmp/requirements-mkdocs.lock.txt
+RUN python3 -m venv .venvs/docs \
+  && .venvs/docs/bin/pip install --no-cache-dir --require-hashes --only-binary :all: -r /tmp/requirements-mkdocs.lock.txt \
+  && rm /tmp/requirements-mkdocs.lock.txt
+
+# Global taskfiles for `task -g`, as on the workstation: nolte/taskfiles in
+# ~/.local/share/taskfile-collection plus ~/Taskfile.yml. ADD checks the
+# remote branch on every build, so the weekly rebuild picks up new commits.
+ADD --chown=${USERNAME}:${USERNAME} https://github.com/nolte/taskfiles.git#develop /home/${USERNAME}/.local/share/taskfile-collection
+COPY --chown=${USERNAME}:${USERNAME} shared/Taskfile.yml /home/${USERNAME}/Taskfile.yml
 
 WORKDIR /
 USER root

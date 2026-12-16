@@ -5,6 +5,14 @@
     // images/ and templates/ keep their configs in nested .devcontainer folders
     managerFilePatterns: ["/(^|/)\\.devcontainer/devcontainer\\.json$/"],
   },
+  "pip-compile": {
+    // hashed uv lock files; Renovate updates the source pins and regenerates the lock
+    managerFilePatterns: ["/(^|/)requirements[\\w-]*\\.lock\\.txt$/"],
+  },
+  pip_requirements: {
+    // the .txt sources are handled through their locks by pip-compile
+    enabled: false,
+  },
   customManagers: [
     {
       // Dockerfile ARG pins annotated with "# renovate: datasource=... depName=..."
