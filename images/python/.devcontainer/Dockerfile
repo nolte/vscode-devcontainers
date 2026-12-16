@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=mcr.microsoft.com/devcontainers/python:3.14-trixie
+ARG BASE_IMAGE=mcr.microsoft.com/devcontainers/python:3.15-trixie
 FROM ${BASE_IMAGE}
 
 # CLI tooling is managed with asdf from .tool-versions, the same way as in
