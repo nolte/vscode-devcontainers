@@ -1,0 +1,30 @@
+---
+# These settings are synced to GitHub by https://probot.github.io/apps/settings/
+
+_extends: gh-plumbing:.github/commons-settings.yml
+
+repository:
+  name: vscode-devcontainers
+  description: Prebuilt Dev Container images and templates for DevOps and Python development
+  homepage: https://nolte.github.io/vscode-devcontainers
+  topics: devcontainers, vscode, docker, devops, asdf
+
+# Required checks on develop; the commons config leaves `contexts` empty.
+#   - "static / Static CI Tests": reusable pre-commit job in ci.yml
+#   - "task test", "task docs": jobs in ci.yml
+# The image builds are path-filtered and therefore not required.
+# This is a user-owned repository: the commons branch entries set
+# `restrictions.apps`, which GitHub only accepts on organization repositories,
+# so this entry sets `restrictions: null` and repeats the full payload.
+branches:
+  - name: develop
+    protection:
+      required_pull_request_reviews: null
+      required_status_checks:
+        strict: true
+        contexts:
+          - "static / Static CI Tests"
+          - "task test"
+          - "task docs"
+      enforce_admins: true
+      restrictions: null

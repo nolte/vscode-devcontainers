@@ -1,0 +1,46 @@
+site_name: "vscode-devcontainers"
+site_url: "https://nolte.github.io/vscode-devcontainers/"
+theme:
+  name: material
+docs_dir: docs/
+repo_name: "nolte/vscode-devcontainers"
+repo_url: "https://github.com/nolte/vscode-devcontainers"
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started/index.md
+  - Guides:
+      - Overview: guides/index.md
+      - Local development: guides/local-development.md
+  - References:
+      - Overview: references/index.md
+      - Images: references/images.md
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Home: Startseite
+            Getting Started: Erste Schritte
+            Guides: Anleitungen
+            Overview: Übersicht
+            Local development: Lokale Entwicklung
+            References: Referenzen
+            Images: Images
+  - include-markdown
+
+markdown_extensions:
+  - pymdownx.inlinehilite:
+  - pymdownx.superfences:
+  - pymdownx.highlight:
+  - toc:
+      permalink: true
