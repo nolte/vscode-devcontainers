@@ -1,0 +1,5 @@
+# Task user config: the portfolio repos include nolte/taskfiles by URL, and
+# non-interactive runs (Claude Code, scripts) can't answer the trust prompt.
+remote:
+  trusted-hosts:
+    - raw.githubusercontent.com

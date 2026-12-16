@@ -8,7 +8,7 @@ Prebuilt Dev Container images and Dev Container templates, published to GHCR:
 
 - `images/<name>/.devcontainer/` defines one image: `devcontainer.json` plus a `Dockerfile` that carries the OCI labels. Both Dockerfiles also install CLI tooling with asdf from their `.tool-versions` (devops: the full DevOps set; python: task, vale); everything else comes from Dev Container Features.
 - `templates/src/<id>/` holds a template (`devcontainer-template.json` plus `.devcontainer/devcontainer.json`) that only references the matching image. The `id` must equal the folder name.
-- `images/shared/` holds files both images copy (the build context is `images/`): `requirements-mkdocs.txt` and its hashed lock for the `~/.venvs/docs` MkDocs environment the portfolio taskfiles activate, and the global `Taskfile.yml` (`task -g`) that includes modules from nolte/taskfiles, which the Dockerfiles `ADD` from git so each build picks up the latest commit.
+- `images/shared/` holds files both images copy (the build context is `images/`): `requirements-mkdocs.txt` and its hashed lock for the `~/.venvs/docs` MkDocs environment the portfolio taskfiles activate, and the global `Taskfile.yml` (`task -g`) that includes modules from nolte/taskfiles, which the Dockerfiles `ADD` from git so each build picks up the latest commit, plus `.taskrc.yml`, which trusts `raw.githubusercontent.com` for the remote taskfile includes (`TASK_X_REMOTE_TASKFILES=1`).
 - `docs/<lang>/` is the MkDocs site (`en` canonical, `de`); pages include their content from `README.md` via `include-markdown` markers, so edit the README section, not the page.
 
 ## Commands

@@ -40,6 +40,9 @@ RUN python3 -m venv .venvs/docs \
 # remote branch on every build, so the weekly rebuild picks up new commits.
 ADD --chown=${USERNAME}:${USERNAME} https://github.com/nolte/taskfiles.git#develop /home/${USERNAME}/.local/share/taskfile-collection
 COPY --chown=${USERNAME}:${USERNAME} shared/Taskfile.yml /home/${USERNAME}/Taskfile.yml
+COPY --chown=${USERNAME}:${USERNAME} shared/.taskrc.yml /home/${USERNAME}/.taskrc.yml
+# Remote taskfiles are still an experiment in Task 3; the portfolio repos need them.
+ENV TASK_X_REMOTE_TASKFILES=1
 
 WORKDIR /
 USER root
