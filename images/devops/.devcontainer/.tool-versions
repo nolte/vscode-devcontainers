@@ -8,7 +8,9 @@ kubectl 1.37.4
 kubectx 0.11.0
 kustomize 5.8.3
 shellcheck 0.12.0
+task 3.52.0
 terraform 1.17.3
 terraform-docs 0.25.1
 tflint 0.66.0
+vale 3.15.2
 yq 4.55.1

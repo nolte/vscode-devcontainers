@@ -30,7 +30,8 @@
         "redhat.vscode-yaml",
         "redhat.ansible",
         "github.vscode-github-actions",
-        "editorconfig.editorconfig"
+        "editorconfig.editorconfig",
+        "eamodio.gitlens"
       ]
     }
   }
