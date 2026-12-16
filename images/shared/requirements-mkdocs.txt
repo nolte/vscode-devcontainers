@@ -2,7 +2,7 @@
 # portfolio taskfiles (nolte/taskfiles taskfile-include-mkdocs.yaml) activate.
 # Pins follow nolte/workstation chezmoi_config/requirements-mkdocs.txt.
 # Regenerate the lock from this directory after editing:
-#   uv pip compile requirements-mkdocs.txt --output-file=requirements-mkdocs.lock.txt --generate-hashes --universal --python-version 3.13
+#   uv pip compile requirements-mkdocs.txt --output-file=requirements-mkdocs.lock.txt --generate-hashes --universal --python-version=3.13
 mkdocs==1.6.1
 mkdocs-include-markdown-plugin==7.3.0
 mkdocs-material==9.7.7
