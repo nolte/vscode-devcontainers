@@ -35,7 +35,7 @@ jobs:
               && kubens --help >/dev/null && argocd version --client && terraform version && tflint --version
               && terraform-docs --version && shellcheck --version && yq --version
               && ansible --version && pre-commit --version && node --version && claude --version
-              && task --version && vale --version && vault version && jq --version && ~/.venvs/docs/bin/mkdocs --version && task -g --list && d=$(mktemp -d) && printf 'version: "3"\nincludes:\n  pc: https://raw.githubusercontent.com/nolte/taskfiles/develop/src/taskfile-include-pre-commit.yaml\n' > "$d/Taskfile.yml" && task -d "$d" --list </dev/null
+              && task --version && vale --version && vault version && jq --version && chezmoi --version && ~/.venvs/docs/bin/mkdocs --version && task -g --list && d=$(mktemp -d) && printf 'version: "3"\nincludes:\n  pc: https://raw.githubusercontent.com/nolte/taskfiles/develop/src/taskfile-include-pre-commit.yaml\n' > "$d/Taskfile.yml" && task -d "$d" --list </dev/null
           - image: python
             smoke: >-
               python --version && gh --version && pre-commit --version && tox --version && node --version && claude --version

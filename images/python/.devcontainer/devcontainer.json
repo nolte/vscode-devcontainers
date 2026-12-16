@@ -21,11 +21,16 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-python.python",
         "charliermarsh.ruff",
-        "github.vscode-github-actions",
+        "eamodio.gitlens",
         "editorconfig.editorconfig",
-        "eamodio.gitlens"
+        "github.vscode-github-actions",
+        "hashicorp.terraform",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "ms-python.python",
+        "oderwat.indent-rainbow",
+        "redhat.ansible",
+        "redhat.vscode-yaml"
       ]
     }
   }
