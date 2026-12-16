@@ -1,0 +1,26 @@
+name: Release Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: false
+        type: string
+        default: ""
+        description: Tag of the open release-drafter draft to publish (empty resolves a single open draft).
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+        description: Run every validation gate but skip the publish call.
+
+jobs:
+  publish_release:
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
+    with:
+      tag: ${{ inputs.tag }}
+      dry_run: ${{ inputs.dry_run }}
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write

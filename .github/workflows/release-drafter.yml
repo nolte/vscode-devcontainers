@@ -1,0 +1,17 @@
+name: Release Drafter
+
+on:
+  push:
+    branches: [develop]
+  # Manual fallback when push-triggered runs miss commits (automerge via
+  # GITHUB_TOKEN doesn't fire downstream workflows).
+  workflow_dispatch:
+
+jobs:
+  update_release_draft:
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter.yml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
+    permissions:
+      contents: write
+      pull-requests: write
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}

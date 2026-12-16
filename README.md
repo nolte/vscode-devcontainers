@@ -1,20 +1,34 @@
-# VS Code Dev Containers
+# vscode-devcontainers
 
-Prebuilt [Dev Container](https://containers.dev) images and templates for a reproducible development environment, built on the official `mcr.microsoft.com/devcontainers` images (Debian trixie) and [Dev Container Features](https://containers.dev/features).
+[![ci](https://github.com/nolte/vscode-devcontainers/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/nolte/vscode-devcontainers/actions/workflows/ci.yml)
+[![images](https://github.com/nolte/vscode-devcontainers/actions/workflows/images.yml/badge.svg?branch=develop)](https://github.com/nolte/vscode-devcontainers/actions/workflows/images.yml)
 
-## Images
+<!-- docs-include-start: tagline -->
+Prebuilt [Dev Container](https://containers.dev) images and templates for reproducible DevOps and Python development environments in [Visual Studio Code](https://code.visualstudio.com/docs/devcontainers/containers) and any other Dev Container client.
+<!-- docs-include-end: tagline -->
 
-| Image                                       | Base                                   | Content                                                                                                                         |
-|---------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`         | docker CLI (host socket); via [asdf](https://asdf-vm.com) from [`.tool-versions`](images/devops/.devcontainer/.tool-versions): gh, kubectl, helm, kustomize, k9s, kind, kubectx/kubens, argocd, terraform, tflint, terraform-docs, shellcheck, yq, act; ansible and pre-commit via pipx |
-| `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.14-trixie` | Python 3.14, gh, pre-commit, tox                                                                                                |
+## Purpose
 
-Each image is defined by a single `devcontainer.json` under [`images/`](images/). The [`images` workflow](.github/workflows/images.yml) builds it with [`devcontainers/ci`](https://github.com/devcontainers/ci), runs a smoke test, and pushes `:latest` on `master`, on a weekly schedule, and on manual dispatch. Pull requests build and test without pushing.
+<!-- docs-include-start: purpose -->
+A project should open in the same, ready-to-use toolchain on every machine, also years later. This repository maintains that toolchain once, as prebuilt images on the official `mcr.microsoft.com/devcontainers` base (Debian trixie), so a project only references an image instead of maintaining its own container setup.
 
-The VS Code extensions and settings are stored in the image metadata, so a project only needs to reference the image.
+It's meant for developers of the nolte portfolio and anyone who wants the same DevOps or Python environment.
+<!-- docs-include-end: purpose -->
 
-## Use in a project
+## Usage
 
+<!-- docs-include-start: images -->
+| Image                                       | Base                                                 | Content |
+|---------------------------------------------|------------------------------------------------------|---------|
+| `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`        | docker CLI (host socket); via [asdf](https://asdf-vm.com) from [`.tool-versions`](https://github.com/nolte/vscode-devcontainers/blob/develop/images/devops/.devcontainer/.tool-versions): gh, kubectl, helm, kustomize, k9s, kind, kubectx/kubens, argocd, terraform, tflint, terraform-docs, shellcheck, yq, act; ansible and pre-commit via pipx |
+| `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.14-trixie` | Python 3.14, gh, pre-commit, tox |
+
+The VS Code extensions and settings are stored in the image metadata, so a project only needs to reference the image. Images are rebuilt weekly and on every change to `develop`.
+<!-- docs-include-end: images -->
+
+### Use in a project
+
+<!-- docs-include-start: use-in-project -->
 Apply a template with the [Dev Container CLI](https://github.com/devcontainers/cli):
 
 ```bash
@@ -33,16 +47,42 @@ Or add `.devcontainer/devcontainer.json` by hand:
 }
 ```
 
-Personal shell configuration (prompt, aliases, `chezmoi`) belongs in a [dotfiles repository](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories), not in the images.
+The devops tooling is managed with asdf, as in [nolte/workstation](https://github.com/nolte/workstation). Inside the container, `asdf install` picks up a project's own `.tool-versions` the same way. Personal shell configuration (prompt, aliases, `chezmoi`) belongs in a [dotfiles repository](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories), not in the images.
+<!-- docs-include-end: use-in-project -->
 
-## Development
+### Local development
 
-Open this repository in its own dev container, or install the Dev Container CLI locally, then build an image:
+<!-- docs-include-start: local-development -->
+Open this repository in its own dev container, or install [Task](https://taskfile.dev) and the Dev Container CLI locally:
 
 ```bash
-devcontainer build --workspace-folder images/devops --image-name local/devops
+task setup             # project-local .venv for the docs, pre-commit hooks
+task check             # lint, template tests and strict docs build
+task build:devops      # build an image locally (also build:python)
 ```
 
-The devops tooling is managed with asdf, as in [nolte/workstation](https://github.com/nolte/workstation): edit `.tool-versions` to add or bump a tool. Inside the container, `asdf install` works the same way for project-specific `.tool-versions`.
+To add or bump a devops tool, edit `images/devops/.devcontainer/.tool-versions`. Renovate keeps base images, features, `.tool-versions`, and actions up to date.
+<!-- docs-include-end: local-development -->
 
-Renovate keeps base images, features, `.tool-versions`, and actions up to date.
+## Structure
+
+```text
+images/<name>/.devcontainer/   # one prebuilt image per folder (devcontainer.json, optional Dockerfile)
+templates/src/<id>/            # Dev Container templates referencing the images
+tests/                         # template validation run by `task test`
+docs/<lang>/                   # MkDocs site (en, de)
+.github/workflows/             # image build/push, template publish, CI and release automation
+```
+
+## Related repositories
+
+- [nolte/gh-plumbing](https://github.com/nolte/gh-plumbing): shared repository settings, Renovate preset, and reusable release workflows
+- [nolte/workstation](https://github.com/nolte/workstation): workstation setup whose asdf tooling the devops image mirrors
+
+## Status
+
+Maintained. Revived in 2026 on the Dev Container spec; the earlier Alpine image chain and the cookiecutter template were removed.
+
+## License
+
+[MIT](LICENSE), copyright nolte.
