@@ -11,8 +11,10 @@ jobs:
     uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
     with:
       requirements: requirements-dev.lock.txt
+      app-id: ${{ vars.PORTFOLIO_APP_ID }}
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
+      app-private-key: ${{ secrets.PORTFOLIO_APP_PRIVATE_KEY }}
     permissions:
       contents: write
       id-token: write
