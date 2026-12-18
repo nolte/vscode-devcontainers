@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/getting-started/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/guides/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/guides/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/guides/local-development/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/guides/local-development/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/guides/local-development/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/references/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/references/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/references/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/references/images/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/references/images/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/references/images/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/getting-started/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/guides/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/guides/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/guides/local-development/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/guides/local-development/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/guides/local-development/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/references/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/references/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/references/"/>
+    </url>
+    <url>
+        <loc>https://nolte.github.io/vscode-devcontainers/de/references/images/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://nolte.github.io/vscode-devcontainers/de/references/images/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nolte.github.io/vscode-devcontainers/references/images/"/>
+    </url>
+</urlset>
