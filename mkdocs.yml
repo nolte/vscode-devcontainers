@@ -15,6 +15,8 @@ nav:
   - References:
       - Overview: references/index.md
       - Images: references/images.md
+      - devops image: references/devops.md
+      - python image: references/python.md
 
 plugins:
   - search
@@ -36,6 +38,8 @@ plugins:
             Local development: Lokale Entwicklung
             References: Referenzen
             Images: Images
+            devops image: devops-Image
+            python image: python-Image
   - include-markdown
 
 markdown_extensions:

@@ -21,9 +21,9 @@ It's meant for developers of the nolte portfolio and anyone who wants the same D
 | Image                                       | Base                                                 | Content |
 |---------------------------------------------|------------------------------------------------------|---------|
 | `ghcr.io/nolte/vscode-devcontainers/devops` | `mcr.microsoft.com/devcontainers/base:trixie`        | docker CLI (host socket); skaffold (release binary); via [asdf](https://asdf-vm.com) from [`.tool-versions`](https://github.com/nolte/vscode-devcontainers/blob/develop/images/devops/.devcontainer/.tool-versions): gh, kubectl, helm, kustomize, kubectx/kubens, argocd, terraform, tflint, terraform-docs, shellcheck, yq, jq, vault, chezmoi, task, vale; MkDocs in `~/.venvs/docs`; global taskfiles (`task -g`) from [nolte/taskfiles](https://github.com/nolte/taskfiles), remote taskfile includes enabled; ansible and pre-commit via pipx; Node.js LTS and [Claude Code](https://docs.anthropic.com/en/docs/claude-code) |
-| `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.14-trixie` | Python 3.14, gh, pre-commit, tox, Node.js LTS; via asdf: task, vale; MkDocs in `~/.venvs/docs`; global taskfiles (`task -g`) from [nolte/taskfiles](https://github.com/nolte/taskfiles), remote taskfile includes enabled; [Claude Code](https://docs.anthropic.com/en/docs/claude-code) |
+| `ghcr.io/nolte/vscode-devcontainers/python` | `mcr.microsoft.com/devcontainers/python:3.15-trixie` | Python 3.15, gh, pre-commit, tox, Node.js LTS; via asdf: task, vale; MkDocs in `~/.venvs/docs`; global taskfiles (`task -g`) from [nolte/taskfiles](https://github.com/nolte/taskfiles), remote taskfile includes enabled; [Claude Code](https://docs.anthropic.com/en/docs/claude-code) |
 
-The VS Code extensions and settings are stored in the image metadata, so a project only needs to reference the image. Images are rebuilt weekly and on every change to `develop`.
+The VS Code extensions and settings are stored in the image metadata, so a project only needs to reference the image. Images are rebuilt weekly and on every change to `develop`. Each image has its own reference page in the [documentation](https://nolte.github.io/vscode-devcontainers/references/images/).
 <!-- docs-include-end: images -->
 
 ### Use in a project
