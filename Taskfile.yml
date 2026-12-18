@@ -1,0 +1,62 @@
+---
+version: '3'
+
+vars:
+  VENV: .venv
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  setup:
+    desc: Create the project-local docs environment and install the pre-commit hooks
+    cmds:
+      - task: venv
+      - pre-commit install
+
+  venv:
+    internal: true
+    desc: Install the hashed docs toolchain into the project-local virtual environment
+    sources:
+      - requirements-dev.lock.txt
+    cmds:
+      - python3 -m venv {{.VENV}}
+      - "{{.VENV}}/bin/pip install --require-hashes --only-binary :all: -r requirements-dev.lock.txt"
+
+  lint:
+    desc: Run all pre-commit hooks
+    cmds:
+      - pre-commit run --all-files
+
+  test:
+    desc: Validate the Dev Container templates
+    cmds:
+      - tests/validate-templates.sh
+
+  docs:
+    desc: Build the MkDocs site with the strict gate CI runs
+    deps: [venv]
+    cmds:
+      - "{{.VENV}}/bin/mkdocs build --strict"
+
+  docs:serve:
+    desc: Serve the MkDocs site locally for preview
+    deps: [venv]
+    cmds:
+      - "{{.VENV}}/bin/mkdocs serve"
+
+  check:
+    desc: Aggregate quality gate (lint, test, docs)
+    cmds:
+      - task: lint
+      - task: test
+      - task: docs
+
+  build:*:
+    desc: Build an image locally, for example task build:devops
+    vars:
+      IMAGE: '{{index .MATCH 0}}'
+    cmds:
+      - npx -y @devcontainers/cli build --workspace-folder images/{{.IMAGE}} --image-name local/vscode-devcontainers-{{.IMAGE}}

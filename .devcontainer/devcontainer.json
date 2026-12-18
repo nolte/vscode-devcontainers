@@ -2,14 +2,18 @@
   "name": "vscode-devcontainers",
   "image": "mcr.microsoft.com/devcontainers/base:trixie",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/node:2": {},
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
       "moby": false
     },
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
+    "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided"
+    },
+    "ghcr.io/devcontainers-extra/features/go-task:1": {}
   },
-  "postCreateCommand": "npm install -g @devcontainers/cli && pre-commit install",
+  "postCreateCommand": "npm install -g @devcontainers/cli && task setup",
   "customizations": {
     "vscode": {
       "extensions": [

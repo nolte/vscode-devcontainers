@@ -2,9 +2,7 @@ name: templates
 
 on:
   push:
-    branches: [master]
-    paths: ["templates/**", ".github/workflows/templates.yml"]
-  pull_request:
+    branches: [develop]
     paths: ["templates/**", ".github/workflows/templates.yml"]
   workflow_dispatch:
 
@@ -13,25 +11,14 @@ permissions:
   packages: write
 
 jobs:
-  templates:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Validate templates
-        if: github.event_name == 'pull_request'
-        run: |
-          for dir in templates/src/*/; do
-            id=$(basename "$dir")
-            jq -e --arg id "$id" '.id == $id' "$dir/devcontainer-template.json" >/dev/null \
-              || { echo "::error file=$dir/devcontainer-template.json::id does not match directory $id"; exit 1; }
-            npx -y @devcontainers/cli read-configuration --workspace-folder "$dir" >/dev/null
-            echo "$id ok"
-          done
-
+      # Validation runs on every pull request as `task test` in ci.yml.
       - name: Publish templates
-        if: github.event_name != 'pull_request'
-        uses: devcontainers/action@v1
+        uses: devcontainers/action@bef2cf2d1a019b00b45e184f83035e01bd1972f3 # v1.4.4
         with:
           base-path-to-templates: ./templates/src
           # keep templates apart from the images of the same name

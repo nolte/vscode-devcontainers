@@ -5,6 +5,41 @@
     // images/ and templates/ keep their configs in nested .devcontainer folders
     managerFilePatterns: ["/(^|/)\\.devcontainer/devcontainer\\.json$/"],
   },
+  "pip-compile": {
+    // hashed uv lock files; Renovate updates the source pins and regenerates the lock
+    managerFilePatterns: ["/(^|/)requirements[\\w-]*\\.lock\\.txt$/"],
+  },
+  pip_requirements: {
+    // the .txt sources are handled through their locks by pip-compile
+    enabled: false,
+  },
+  packageRules: [
+    {
+      // One pull request per area instead of one per dependency. Majors still
+      // get their own branch per group (separateMajorMinor), vulnerability
+      // fixes are never grouped.
+      groupName: "asdf tools",
+      groupSlug: "asdf-tools",
+      matchFileNames: ["**/.tool-versions"],
+    },
+    {
+      groupName: "dev container images",
+      groupSlug: "devcontainer-images",
+      matchFileNames: ["**/devcontainer.json", "**/Dockerfile"],
+    },
+    {
+      groupName: "docs dependencies",
+      groupSlug: "docs-dependencies",
+      matchManagers: ["pip-compile"],
+    },
+    {
+      // nolte/gh-plumbing stays a single pull request (preset rule, workflow-health spec)
+      groupName: "github actions",
+      groupSlug: "github-actions",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["!nolte/gh-plumbing"],
+    },
+  ],
   customManagers: [
     {
       // Dockerfile ARG pins annotated with "# renovate: datasource=... depName=..."
@@ -15,19 +50,43 @@
       ],
     },
     {
-      // asdf tools that Renovate's asdf manager does not support
+      // asdf tools that Renovate's asdf manager does not support (unsupported-datasource)
       customType: "regex",
       managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
-      matchStrings: ["(^|\\n)k9s (?<currentValue>\\S+)"],
-      depNameTemplate: "derailed/k9s",
+      matchStrings: ["(^|\\n)kubectx (?<currentValue>\\S+)"],
+      depNameTemplate: "ahmetb/kubectx",
       datasourceTemplate: "github-releases",
       extractVersionTemplate: "^v(?<version>.+)$",
     },
     {
       customType: "regex",
       managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
-      matchStrings: ["(^|\\n)kubectx (?<currentValue>\\S+)"],
-      depNameTemplate: "ahmetb/kubectx",
+      matchStrings: ["(^|\\n)chezmoi (?<currentValue>\\S+)"],
+      depNameTemplate: "twpayne/chezmoi",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
+      matchStrings: ["(^|\\n)jq (?<currentValue>\\S+)"],
+      depNameTemplate: "jqlang/jq",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^jq-(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
+      matchStrings: ["(^|\\n)task (?<currentValue>\\S+)"],
+      depNameTemplate: "go-task/task",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)\\.tool-versions$/"],
+      matchStrings: ["(^|\\n)vale (?<currentValue>\\S+)"],
+      depNameTemplate: "vale-cli/vale",
       datasourceTemplate: "github-releases",
       extractVersionTemplate: "^v(?<version>.+)$",
     },

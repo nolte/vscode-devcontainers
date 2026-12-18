@@ -2,7 +2,7 @@ name: images
 
 on:
   push:
-    branches: [master]
+    branches: [develop]
     paths: ["images/**", ".github/workflows/images.yml"]
   pull_request:
     paths: ["images/**", ".github/workflows/images.yml"]
@@ -31,25 +31,36 @@ jobs:
           - image: devops
             smoke: >-
               docker --version && gh --version && kubectl version --client && helm version
-              && kustomize version && k9s version --short && kind version && kubectx --help >/dev/null
+              && kustomize version && kubectx --help >/dev/null
               && kubens --help >/dev/null && argocd version --client && terraform version && tflint --version
-              && terraform-docs --version && shellcheck --version && yq --version && act --version
-              && ansible --version && pre-commit --version
+              && terraform-docs --version && shellcheck --version && yq --version
+              && ansible --version && pre-commit --version && node --version && claude --version
+              && task --version && vale --version && vault version && jq --version && chezmoi --version && skaffold version && ~/.venvs/docs/bin/mkdocs --version && task -g --list && d=$(mktemp -d) && printf 'version: "3"\nincludes:\n  pc: https://raw.githubusercontent.com/nolte/taskfiles/develop/src/taskfile-include-pre-commit.yaml\n' > "$d/Taskfile.yml" && task -d "$d" --list </dev/null
           - image: python
-            smoke: python --version && gh --version && pre-commit --version && tox --version
+            smoke: >-
+              python --version && gh --version && pre-commit --version && tox --version && node --version && claude --version
+              && task --version && vale --version && ~/.venvs/docs/bin/mkdocs --version && task -g --list && d=$(mktemp -d) && printf 'version: "3"\nincludes:\n  pc: https://raw.githubusercontent.com/nolte/taskfiles/develop/src/taskfile-include-pre-commit.yaml\n' > "$d/Taskfile.yml" && task -d "$d" --list </dev/null
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Login to GitHub Container Registry
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set OCI label values
+        run: |
+          {
+            echo "IMAGE_VERSION=latest"
+            echo "IMAGE_REVISION=${GITHUB_SHA}"
+            echo "IMAGE_CREATED=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_ENV"
+
       - name: Build, smoke test and push
-        uses: devcontainers/ci@v0.3
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
         with:
           subFolder: images/${{ matrix.image }}
           imageName: ghcr.io/${{ github.repository }}/${{ matrix.image }}
@@ -57,9 +68,24 @@ jobs:
           cacheFrom: ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest
           runCmd: ${{ matrix.smoke }}
           push: filter
-          refFilterForPush: refs/heads/master
+          refFilterForPush: refs/heads/develop
           # one event per line (multiline input)
           eventFilterForPush: |
             push
             schedule
             workflow_dispatch
+
+      # Gates pull requests (no push there); on develop the image is already pushed
+      # by the step above, so a failure here flags the label regression afterwards.
+      - name: Check OCI labels
+        run: |
+          image="ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest"
+          labels="$(docker image inspect "$image" --format '{{json .Config.Labels}}')"
+          for key in source title description version revision created; do
+            value="$(jq -r --arg k "org.opencontainers.image.$key" '.[$k] // empty' <<<"$labels")"
+            if [ -z "$value" ] || [ "$value" = unknown ]; then
+              echo "::error::$image lacks org.opencontainers.image.$key"; exit 1
+            fi
+            echo "$key=$value"
+          done
+          test "$(jq -r '."org.opencontainers.image.revision"' <<<"$labels")" = "$GITHUB_SHA"

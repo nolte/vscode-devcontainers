@@ -1,7 +1,13 @@
 {
   "name": "devops",
   "build": {
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    "context": "../..",
+    "args": {
+      "IMAGE_VERSION": "${localEnv:IMAGE_VERSION:local}",
+      "IMAGE_REVISION": "${localEnv:IMAGE_REVISION:unknown}",
+      "IMAGE_CREATED": "${localEnv:IMAGE_CREATED:unknown}"
+    }
   },
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
@@ -11,17 +17,23 @@
       "moby": false
     },
     "ghcr.io/devcontainers-extra/features/ansible:2": {},
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
+    "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "lts"
+    },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
   "customizations": {
     "vscode": {
       "extensions": [
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "github.vscode-github-actions",
         "hashicorp.terraform",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
-        "redhat.vscode-yaml",
+        "oderwat.indent-rainbow",
         "redhat.ansible",
-        "github.vscode-github-actions",
-        "editorconfig.editorconfig"
+        "redhat.vscode-yaml"
       ]
     }
   }
