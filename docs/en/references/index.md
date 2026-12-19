@@ -10,4 +10,6 @@ last_updated: 2026-12-16
 
 Reference information about the published artifacts.
 
-- [Images](images.md)
+- [Images](images.md): overview of the published images
+- [devops image](devops.md): Kubernetes, Helm, Terraform and Ansible tooling
+- [python image](python.md): Python with pre-commit and tox
