@@ -12,5 +12,5 @@ terraform 1.17.3
 terraform-docs 0.25.1
 tflint 0.66.0
 vale 3.32.0
-vault 2.2.2
+vault 2.2.3
 yq 4.55.1
