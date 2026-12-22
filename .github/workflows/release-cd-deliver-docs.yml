@@ -8,7 +8,7 @@ on:
 
 jobs:
   publish_docs:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@e8f19ca0dcab1b259c645cc18895efe5c2f51495 # v3.0.0
     with:
       requirements: requirements-dev.lock.txt
       app-id: ${{ vars.PORTFOLIO_APP_ID }}
