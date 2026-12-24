@@ -5,7 +5,7 @@ FROM ${BASE_IMAGE}
 # https://github.com/nolte/workstation. Renovate updates .tool-versions.
 
 # renovate: datasource=github-releases depName=asdf-vm/asdf
-ARG ASDF_VERSION=v0.20.2
+ARG ASDF_VERSION=v0.20.3
 ARG USERNAME=vscode
 
 ENV ASDF_DATA_DIR=/home/${USERNAME}/.asdf
