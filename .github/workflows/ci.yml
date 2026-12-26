@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   static:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@e8f19ca0dcab1b259c645cc18895efe5c2f51495 # v3.0.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
 
   test:
     name: task test
