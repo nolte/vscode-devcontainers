@@ -14,7 +14,7 @@ on:
 
 jobs:
   refresh_presentation_branch:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-cd-refresh-master.yml@e8f19ca0dcab1b259c645cc18895efe5c2f51495 # v3.0.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-cd-refresh-master.yml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
     with:
       target_branch: main
       from_branch: ${{ inputs.tag || github.event.release.tag_name }}
