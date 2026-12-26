@@ -11,6 +11,6 @@ task 3.55.0
 terraform 1.17.3
 terraform-docs 0.25.1
 tflint 0.66.0
-vale 3.33.1
+vale 3.33.2
 vault 2.2.3
 yq 4.55.1
