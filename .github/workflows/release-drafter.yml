@@ -9,7 +9,7 @@ on:
 
 jobs:
   update_release_draft:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter.yml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter.yml@94c5df1f51f86827506525832da86a8ff89a2877 # v4.0.0
     permissions:
       contents: write
       pull-requests: write
