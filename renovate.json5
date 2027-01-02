@@ -1,6 +1,6 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>nolte/gh-plumbing//renovate-configs/common#v4.0.0"],
+  extends: ["github>nolte/gh-plumbing//renovate-configs/common#v4.1.0"],
   devcontainer: {
     // images/ and templates/ keep their configs in nested .devcontainer folders
     managerFilePatterns: ["/(^|/)\\.devcontainer/devcontainer\\.json$/"],
